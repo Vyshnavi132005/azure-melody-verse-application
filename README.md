@@ -5,54 +5,57 @@
 ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![Status](https://img.shields.io/badge/Project-Completed-success?style=for-the-badge)
 
 ## 📌 Project Overview
 
-MelodyVerse is a cloud-based music application deployed on Microsoft Azure using Azure App Service, Azure Database for MySQL Flexible Server and GitHub Actions CI/CD.
+MelodyVerse is a cloud-based music application successfully deployed on Microsoft Azure using Azure App Service, Azure Database for MySQL Flexible Server, and GitHub Actions CI/CD.
 
-The project demonstrates hands-on implementation of full-stack application deployment, cloud infrastructure configuration, managed database integration, email authentication, application monitoring and automated deployment.
+This project demonstrates hands-on experience in full-stack application deployment, cloud infrastructure configuration, managed database integration, email authentication, application monitoring, troubleshooting, and automated deployment.
 
-The application was adapted from an existing web application and customized with a modern, cinematic music discovery interface.
+The application was adapted from an existing web application and customized with a modern, responsive, cinematic music discovery interface.
 
 ## 🎧 Application Homepage
 
 ![MelodyVerse Homepage](screenshots/01-homepage.png)
 
-## 🌐 Live Application
+## 🚀 Deployment Status
 
-**Website:** [Launch MelodyVerse](https://vyshnavi-music-store-babmcjdwc8f2dsdy.indiasouthcentral-01.azurewebsites.net/)
+**Successfully Deployed & Completed**
 
-**Backend API:** [Check API Health](https://vyshnavi-music-store-babmcjdwc8f2dsdy.indiasouthcentral-01.azurewebsites.net/api)
+MelodyVerse was successfully deployed and demonstrated on Microsoft Azure.
 
-Application availability depends on the Azure resources remaining active.
+Following project completion, the Azure resources were decommissioned. Therefore, the live application is currently unavailable.
+
+The source code, application screenshots, cloud architecture, implementation steps, and CI/CD workflow are preserved in this repository to demonstrate the completed project.
 
 ## ✨ Application Features
 
 - Modern and responsive music discovery interface
-- Premium dark-themed UI
+- Premium dark-themed user interface
 - Cinematic homepage with automatic image carousel
 - Smooth image transitions and hover animations
-- Telugu, Hindi, English, Tamil and Malayalam music collections
+- Telugu, Hindi, English, Tamil, and Malayalam music collections
 - Music search and language filters
 - Music player interface with playback controls
 - Favourites and recently played interface
 - User registration and login
-- Email-based OTP verification
+- Email-based OTP verification configuration
 - MySQL database integration
 - REST API communication
 - Automated cloud deployment using GitHub Actions
 
-Music player controls and movie artwork sections are included in the interface; full licensed audio streaming is not part of the verified deployment.
+The music player interface demonstrates playback controls and music discovery. Full licensed audio streaming was not part of the verified deployment.
 
 ## ☁️ Azure Services Used
 
 | Azure Service | Purpose |
 |---|---|
-| Azure Resource Group | Centralized resource management |
+| Azure Resource Group | Centralized cloud resource management |
 | Azure App Service | Frontend and backend application hosting |
 | Azure App Service Plan | Application compute environment |
 | Azure Database for MySQL Flexible Server | Managed relational database |
-| Azure Environment Variables | Application configuration and credential management |
+| Azure App Service Environment Variables | Application configuration and credential management |
 | Azure Deployment Center | GitHub integration and continuous deployment |
 | Azure Log Stream | Application monitoring and troubleshooting |
 
@@ -61,68 +64,86 @@ Music player controls and movie artwork sections are included in the interface; 
 | Category | Technologies |
 |---|---|
 | Frontend | HTML5, CSS3, JavaScript |
-| Backend | Python, Flask, Gunicorn |
+| Backend | Python 3.12, Flask, Gunicorn |
 | Database | MySQL, PyMySQL, SQL |
 | Authentication | Flask-Mail, Gmail SMTP, Email OTP |
 | Cloud Platform | Microsoft Azure |
 | Version Control | Git, GitHub |
 | CI/CD | GitHub Actions |
 | Monitoring | Azure Log Stream |
-| Security | HTTPS, TLS, Environment Variables, Password Hashing |
+| Security | HTTPS, TLS, Password Hashing, Environment Variables |
 
-## 🏗️ Architecture Diagram
+## 🏗️ Application Architecture
+
+The project followed a logical three-tier architecture:
+
+- Presentation Tier – HTML, CSS, and JavaScript
+- Application Tier – Python Flask and Gunicorn
+- Database Tier – Azure Database for MySQL Flexible Server
+
+The frontend and backend were hosted together on Azure App Service, while the database was hosted separately using Azure's managed MySQL service.
 
 ```mermaid
 flowchart TD
-    U[User / Web Browser]
+    U["User / Web Browser"]
     U -->|HTTPS| F
 
-    subgraph Azure["Microsoft Azure"]
-        subgraph AS["Azure App Service - Linux"]
-            F["Frontend - HTML, CSS, JavaScript"]
-            B["Backend - Python Flask and Gunicorn"]
-            F -->|REST API| B
-        end
+    subgraph AZ["Microsoft Azure"]
+        subgraph RG["Azure Resource Group"]
+            subgraph AS["Azure App Service - Linux"]
+                F["Frontend - HTML, CSS, JavaScript"]
+                B["Backend - Python Flask and Gunicorn"]
+                F -->|REST API| B
+            end
 
-        DB["Azure Database for MySQL Flexible Server"]
-        B -->|TLS Connection| DB
-        ENV["App Service Environment Variables"]
-        ENV --> B
-        B --> LOG["Azure Log Stream"]
+            DB["Azure Database for MySQL Flexible Server"]
+            ENV["App Service Environment Variables"]
+            LOG["Azure Log Stream"]
+
+            B -->|TLS Connection| DB
+            ENV --> B
+            B --> LOG
+        end
     end
 
-    B -->|SMTP over TLS| M["Gmail SMTP - Email OTP"]
-    M -->|Verification Email| U
+    B -->|SMTP over TLS| M["Gmail SMTP"]
+    M -->|Email OTP| U
 ```
-
-The frontend and backend are hosted together on Azure App Service, while the database runs separately on Azure Database for MySQL Flexible Server.
 
 ## 🔄 CI/CD Workflow
 
-GitHub Actions automatically builds and deploys the application whenever changes are pushed to the main branch.
+GitHub Actions was configured to automate the application build and deployment process whenever changes were pushed to the main branch.
 
 ```mermaid
 flowchart TD
-    A[Developer]
-    A --> B[Local Code Changes]
-    B --> C[Git Add and Commit]
-    C --> D[Git Push to Main Branch]
-    D --> E[GitHub Repository]
-    E --> F[GitHub Actions Trigger]
-    F --> G[Build Job]
-    G --> H[Set Up Python 3.12]
-    H --> I[Install Dependencies]
-    I --> J[Upload Build Artifact]
-    J --> K[Deploy Job]
-    K --> L[Download Build Artifact]
-    L --> M[Azure App Service Deployment]
-    M --> N[Gunicorn Starts Flask Application]
-    N --> O[Live MelodyVerse Website]
+    A["Developer"]
+    A --> B["Local Code Changes"]
+    B --> C["Git Add and Commit"]
+    C --> D["Git Push to Main Branch"]
+    D --> E["GitHub Repository"]
+    E --> F["GitHub Actions Trigger"]
+
+    subgraph BUILD["Continuous Integration"]
+        F --> G["Build Job"]
+        G --> H["Checkout Source Code"]
+        H --> I["Set Up Python 3.12"]
+        I --> J["Install Dependencies"]
+        J --> K["Package Application"]
+        K --> L["Upload Build Artifact"]
+    end
+
+    subgraph DEPLOY["Continuous Deployment"]
+        L --> M["Deploy Job"]
+        M --> N["Download Build Artifact"]
+        N --> O["Azure App Service Deployment"]
+        O --> P["Gunicorn Starts Flask Application"]
+        P --> Q["Deployed MelodyVerse Application"]
+    end
 ```
 
 ### CI/CD Pipeline Implementation
 
-- Connected Azure App Service with GitHub using Deployment Center.
+- Connected Azure App Service with GitHub using Azure Deployment Center.
 - Configured automatic workflow execution on the main branch.
 - Configured Python runtime and dependency installation.
 - Implemented separate build and deployment jobs.
@@ -130,16 +151,20 @@ flowchart TD
 - Used GitHub Secrets for deployment authentication.
 - Verified successful application deployment.
 
-**Workflow file:**
+**Workflow File:**
 
 `.github/workflows/main_vyshnavi-music-store.yml`
 
-**Workflow runs:** [View GitHub Actions](https://github.com/Vyshnavi132005/azure-music-store-application/actions)
+**Workflow History:**
+
+[View GitHub Actions](https://github.com/Vyshnavi132005/azure-melody-verse-application/actions)
+
+The workflow is retained as documentation of the completed deployment. Azure hosting is no longer active.
 
 ## 📂 Project Structure
 
 ```text
-azure-music-store-application/
+azure-melody-verse-application/
 │
 ├── .github/
 │   └── workflows/
@@ -159,6 +184,27 @@ azure-music-store-application/
 │   └── Other frontend modules
 │
 ├── screenshots/
+│   ├── 01-homepage.png
+│   ├── 02-carousel.png
+│   ├── 03-music-collection.png
+│   ├── 04-language-filter.png
+│   ├── 05-music-player.png
+│   ├── 06-signup.png
+│   ├── 07-otp-verification.png
+│   ├── 08-login.png
+│   ├── 09-favourites.png
+│   ├── 10-resource-group.png
+│   ├── 11-app-service.png
+│   ├── 12-mysql-server.png
+│   ├── 13-mysql-database.png
+│   ├── 14-environment-variables.png
+│   ├── 15-backend-api.png
+│   ├── 16-application-logs.png
+│   ├── 17-github-repository.png
+│   ├── 18-github-actions.png
+│   ├── 19-cicd-pipeline.png
+│   └── 20-deployment-center.png
+│
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -168,8 +214,9 @@ azure-music-store-application/
 
 ### Step 1: Application Preparation
 
-- Prepared the frontend using HTML, CSS and JavaScript.
+- Prepared the frontend using HTML, CSS, and JavaScript.
 - Customized the homepage with MelodyVerse branding.
+- Designed a modern dark-themed music interface.
 - Added cinematic images and automatic carousel animations.
 - Prepared the Flask backend and REST API endpoints.
 - Configured the MySQL database schema.
@@ -183,29 +230,55 @@ azure-music-store-application/
 - Excluded sensitive environment files using `.gitignore`.
 - Pushed application source code to the main branch.
 
+Repository:
+
+https://github.com/Vyshnavi132005/azure-melody-verse-application
+
 ### Step 3: Azure Resource Group Creation
 
-Created an Azure Resource Group to organize application resources.
+Created an Azure Resource Group to organize and manage application resources.
 
-- Resource Group: `cloud`
-- Region: South Central India
+| Configuration | Value |
+|---|---|
+| Resource Group | cloud |
+| Region | South Central India |
+| Cloud Provider | Microsoft Azure |
+
+![Azure Resource Group](screenshots/10-resource-group.png)
 
 ### Step 4: Azure MySQL Flexible Server Configuration
 
 - Created Azure Database for MySQL Flexible Server.
 - Configured database networking and firewall rules.
-- Enabled TLS-based database connectivity.
+- Configured TLS-based database connectivity.
 - Created the `music_store` database.
-- Connected using the MySQL command-line client.
+- Connected to MySQL using the command-line client.
 - Imported the application database schema.
 
 ```bash
 mysql -h YOUR_MYSQL_HOST -u YOUR_DB_USER -p --ssl-mode=REQUIRED music_store < backend/test.sql
 ```
 
+The database schema included the following tables:
+
+- users
+- pending_signups
+- cart_items
+- orders
+- order_items
+- payments
+- recharges
+- service_activity
+
+These tables were retained from the adapted application backend.
+
+![Azure MySQL Flexible Server](screenshots/12-mysql-server.png)
+
+![MySQL Database](screenshots/13-mysql-database.png)
+
 ### Step 5: Azure App Service Creation
 
-Created an Azure App Service for hosting the frontend and backend.
+Created Azure App Service to host the frontend and backend application.
 
 | Configuration | Value |
 |---|---|
@@ -213,8 +286,10 @@ Created an Azure App Service for hosting the frontend and backend.
 | Operating System | Linux |
 | Runtime Stack | Python 3.12 |
 | Region | South Central India |
-| Pricing Tier | Free F1 |
+| App Service Pricing Tier | Free F1 |
 | Application Server | Gunicorn |
+
+![Azure App Service](screenshots/11-app-service.png)
 
 ### Step 6: Application Startup Configuration
 
@@ -224,13 +299,18 @@ Configured the Gunicorn startup command in Azure App Service.
 gunicorn --bind=0.0.0.0:8000 --timeout 600 --chdir backend app:app
 ```
 
-Configured Flask routes to serve the frontend homepage, static files and backend REST APIs.
+Configured Flask routes to serve:
+
+- Frontend homepage
+- Static application files
+- Backend REST API endpoints
+- Application health endpoint
 
 ### Step 7: Environment Variables Configuration
 
 Configured application credentials and settings using Azure App Service environment variables.
 
-| Variable | Description |
+| Environment Variable | Description |
 |---|---|
 | DB_HOST | MySQL server hostname |
 | DB_USER | Database username |
@@ -241,11 +321,13 @@ Configured application credentials and settings using Azure App Service environm
 | MAIL_PORT | SMTP port |
 | MAIL_USERNAME | Email sender account |
 | MAIL_PASSWORD | Email application password |
-| MAIL_DEFAULT_SENDER | Default email sender setting |
-| MAIL_USE_TLS | SMTP TLS setting |
+| MAIL_DEFAULT_SENDER | Default email sender |
+| MAIL_USE_TLS | SMTP TLS configuration |
 | SCM_DO_BUILD_DURING_DEPLOYMENT | Deployment build configuration |
 
-Sensitive values are excluded from the project documentation.
+Sensitive configuration values are not included in this documentation.
+
+![Environment Variables](screenshots/14-environment-variables.png)
 
 ### Step 8: GitHub Actions Configuration
 
@@ -254,25 +336,45 @@ Sensitive values are excluded from the project documentation.
 - Connected the application repository.
 - Selected the main branch.
 - Configured the GitHub Actions workflow.
-- Added the root-level requirements.txt file.
-- Verified successful build and deployment jobs.
+- Added the root-level `requirements.txt` file.
+- Configured automated build and deployment jobs.
+- Verified successful workflow execution.
+
+![Azure Deployment Center](screenshots/20-deployment-center.png)
+
+![GitHub Actions](screenshots/18-github-actions.png)
+
+![CI/CD Pipeline](screenshots/19-cicd-pipeline.png)
 
 ### Step 9: Email OTP Configuration
 
 - Enabled two-step verification for the email account.
 - Generated a Gmail App Password.
-- Configured SMTP environment variables in Azure.
-- Resolved the missing email sender error.
-- Applied the configuration and restarted the application.
+- Configured Gmail SMTP environment variables.
+- Configured the default email sender.
+- Addressed the missing email sender error.
+- Applied configuration changes and restarted the application.
 
-### Step 10: Application Deployment and Verification
+### Step 10: Application Monitoring and Verification
 
 - Verified successful GitHub Actions execution.
 - Verified Azure App Service runtime status.
 - Accessed the deployed application using the Azure default domain.
 - Verified the Flask backend health endpoint.
-- Configured email-based authentication.
-- Monitored application execution using Azure Log Stream.
+- Monitored application startup using Azure Log Stream.
+- Investigated application errors and configured resolutions.
+
+![Backend API Health Check](screenshots/15-backend-api.png)
+
+![Azure Application Logs](screenshots/16-application-logs.png)
+
+### Step 11: Project Completion
+
+- Completed application deployment on Microsoft Azure.
+- Captured application and cloud infrastructure screenshots.
+- Documented the architecture and CI/CD workflow.
+- Preserved application source code in GitHub.
+- Decommissioned Azure resources following project completion.
 
 ## 🔐 Security Implementation
 
@@ -280,12 +382,12 @@ Sensitive values are excluded from the project documentation.
 - HTTPS application access
 - TLS-enabled MySQL connectivity
 - Password hashing
-- Email-based OTP verification
+- Email-based OTP authentication configuration
 - CORS origin filtering
 - GitHub Secrets for deployment authentication
 - Sensitive environment files excluded using `.gitignore`
 
-This is a cloud deployment learning project, not a production security certification.
+This project was implemented for hands-on cloud deployment and DevOps learning. It was not assessed as a production-ready security implementation.
 
 ## 🔍 Troubleshooting and Resolutions
 
@@ -293,20 +395,52 @@ This is a cloud deployment learning project, not a production security certifica
 |---|---|
 | GitHub Actions build failure | Added requirements.txt at the repository root |
 | Homepage returned HTTP 404 | Configured Flask frontend routing |
-| Database connectivity configuration | Configured firewall access, TLS and environment variables |
-| Signup returned an error | Investigated application logs using Azure Log Stream |
+| Database connectivity configuration | Configured firewall access, TLS, and environment variables |
+| Signup returned an error | Investigated errors using Azure Log Stream |
 | Missing email sender | Configured Gmail SMTP environment variables |
 | Frontend design changes | Updated HTML and redeployed using GitHub Actions |
+| Git push rejected | Synchronized local and remote branches |
+| Repository renamed | Updated the Git remote URL |
 
-## 📸 Project Screenshots
+## 📸 Application Screenshots
 
-### MelodyVerse Homepage
+### 1. MelodyVerse Homepage
 
 ![Homepage](screenshots/01-homepage.png)
 
-### Music Collections
+### 2. Cinematic Image Carousel
+
+![Carousel](screenshots/02-carousel.png)
+
+### 3. Music Collections
 
 ![Music Collections](screenshots/03-music-collection.png)
+
+### 4. Language Filter
+
+![Language Filter](screenshots/04-language-filter.png)
+
+### 5. Music Player Interface
+
+![Music Player](screenshots/05-music-player.png)
+
+### 6. User Registration
+
+![Signup](screenshots/06-signup.png)
+
+### 7. Email OTP Verification Interface
+
+![OTP Verification](screenshots/07-otp-verification.png)
+
+### 8. User Login
+
+![Login](screenshots/08-login.png)
+
+### 9. Favourites
+
+![Favourites](screenshots/09-favourites.png)
+
+## 📸 Azure Infrastructure and DevOps Screenshots
 
 ### Azure Resource Group
 
@@ -316,7 +450,7 @@ This is a cloud deployment learning project, not a production security certifica
 
 ![App Service](screenshots/11-app-service.png)
 
-### Azure Database for MySQL
+### Azure Database for MySQL Flexible Server
 
 ![MySQL Server](screenshots/12-mysql-server.png)
 
@@ -324,15 +458,27 @@ This is a cloud deployment learning project, not a production security certifica
 
 ![Database](screenshots/13-mysql-database.png)
 
+### Application Environment Variables
+
+![Environment Variables](screenshots/14-environment-variables.png)
+
 ### Backend API Health Check
 
 ![Backend API](screenshots/15-backend-api.png)
+
+### Application Monitoring and Logs
+
+![Application Logs](screenshots/16-application-logs.png)
+
+### GitHub Repository
+
+![GitHub Repository](screenshots/17-github-repository.png)
 
 ### GitHub Actions
 
 ![GitHub Actions](screenshots/18-github-actions.png)
 
-### CI/CD Pipeline
+### Successful CI/CD Pipeline
 
 ![CI/CD Pipeline](screenshots/19-cicd-pipeline.png)
 
@@ -345,19 +491,23 @@ This is a cloud deployment learning project, not a production security certifica
 Through this project, I gained practical experience in:
 
 - Microsoft Azure cloud infrastructure
-- Full-stack application deployment
+- Full-stack cloud application deployment
 - Azure App Service configuration
+- Platform as a Service (PaaS)
 - Managed MySQL database integration
 - Python Flask application hosting
+- Gunicorn application server configuration
+- Git and GitHub version control
 - GitHub Actions CI/CD automation
 - Environment-based credential management
-- SMTP email authentication
+- SMTP email authentication configuration
+- Cloud networking and firewall configuration
 - Application monitoring and troubleshooting
-- Cloud networking and database connectivity
+- Cloud resource lifecycle management
 
 ## ✅ Project Status
 
-**Successfully Deployed on Microsoft Azure**
+**Successfully Deployed & Completed**
 
 - [x] Frontend customization
 - [x] Backend preparation
@@ -370,6 +520,9 @@ Through this project, I gained practical experience in:
 - [x] SMTP configuration
 - [x] Backend API health verification
 - [x] Application monitoring and troubleshooting
+- [x] Cloud resource decommissioning
+
+The Azure deployment has been completed and the cloud resources are no longer active. This repository serves as a portfolio of the completed cloud and DevOps implementation.
 
 ## 👩‍💻 Author
 
@@ -377,11 +530,11 @@ Through this project, I gained practical experience in:
 
 Cloud & DevOps Enthusiast
 
-Azure project adaptation, frontend customization, cloud configuration, database integration and CI/CD implementation.
+Azure project adaptation, frontend customization, cloud infrastructure configuration, database integration, and CI/CD implementation.
 
 - GitHub: [Vyshnavi132005](https://github.com/Vyshnavi132005)
 - LinkedIn: [Vyshnavi Srikakulam](https://www.linkedin.com/in/vyshnavi-srikakulam/)
 
 ---
 
-⭐ A hands-on Microsoft Azure Cloud and DevOps project demonstrating full-stack application deployment and CI/CD automation.
+⭐ A hands-on Microsoft Azure Cloud and DevOps project demonstrating full-stack application deployment, managed database integration, and CI/CD automation.
