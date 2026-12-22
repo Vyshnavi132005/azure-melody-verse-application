@@ -36,7 +36,7 @@ db_config = {
     "host": os.getenv("DB_HOST", ""),
     "user": os.getenv("DB_USER", ""),
     "password": os.getenv("DB_PASSWORD", ""),
-    "database": os.getenv("DB_NAME", "cloud"),
+   "database": os.getenv("DB_NAME", "music_store"),
 }
 
 app.config.update(
@@ -1473,6 +1473,57 @@ def get_user_history():
             ), 200
     finally:
         conn.close()
+# Frontend routing for Azure App Service
+from pathlib import Path
+from flask import send_from_directory, abort
+from werkzeug.security import safe_join
+
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+
+ALLOWED_EXTENSIONS = {
+    ".html", ".css", ".js", ".png", ".jpg",
+    ".jpeg", ".svg", ".ico", ".webp", ".gif",
+    ".woff", ".woff2", ".ttf", ".mp3", ".mp4"
+}
+
+
+@app.route("/")
+def serve_frontend():
+    return send_from_directory(
+        FRONTEND_DIR / "main", "index.html"
+    )
+
+
+@app.route("/<path:filename>")
+def serve_frontend_files(filename):
+    parts = filename.split("/")
+
+    if parts[0] == "api":
+        abort(404)
+
+    if any(part.startswith(".") for part in parts):
+        abort(404)
+
+    target = safe_join(str(FRONTEND_DIR), filename)
+
+    if target is None:
+        abort(404)
+
+    target = Path(target)
+
+    if target.is_dir():
+        filename = filename.rstrip("/") + "/index.html"
+        target = target / "index.html"
+
+    if target.suffix.lower() not in ALLOWED_EXTENSIONS:
+        abort(404)
+
+    if target.is_file():
+        return send_from_directory(FRONTEND_DIR, filename)
+
+    return send_from_directory(
+        FRONTEND_DIR / "main", filename
+    )
 
 
 if __name__ == "__main__":
